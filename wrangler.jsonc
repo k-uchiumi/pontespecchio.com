@@ -1,0 +1,11 @@
+// Static site on Cloudflare Workers (assets only, no Worker code).
+// "name" must stay different from the old site's Worker, pontespecchio-site.
+{
+  "name": "pontespecchio-com",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

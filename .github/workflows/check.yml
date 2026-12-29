@@ -1,4 +1,4 @@
-# Builds and checks the site. Publishing is done by Cloudflare Pages, not here.
+# Builds and checks the site. Publishing is done by Cloudflare Workers Builds, not here.
 name: check
 on:
   pull_request:

@@ -1,7 +1,7 @@
 # pontespecchio.com の運用ルール（AI向け）
 
 Pontespecchio のブランドサイト。扱う製品は Shopify アプリ「Pontespecchio AI Catalog Match」。
-Astro の静的サイト。`main` に入ったものが Cloudflare Pages で公開される。サイトの文章は英語のみ。
+Astro の静的サイト。`main` に入ったものが Cloudflare Workers（静的ファイルのみ、設定は `wrangler.jsonc`）で公開される。サイトの文章は英語のみ。
 
 ## 作業の流れ
 
