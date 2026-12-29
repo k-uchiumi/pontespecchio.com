@@ -1,0 +1,71 @@
+---
+// The brand picture: a bridge lined with shops, and its reflection. One shop is missing from the
+// reflection, which is the kind of difference the app reports. `missing` picks which one.
+const WATER = 330, DECK = 222;
+const missing = 8;
+const kinds = [
+  { w: 96,  h: 92,  fill: '#baa9dd', roof: 'gable', win: 2 },
+  { w: 74,  h: 118, fill: '#f4efe3', roof: 'flat',  win: 1 },
+  { w: 118, h: 84,  fill: '#8d76c2', roof: 'gable', win: 3 },
+  { w: 88,  h: 104, fill: '#d9cdf0', roof: 'shed',  win: 2 }
+];
+let x = -30;
+const shops = Array.from({ length: 17 }, (_, i) => {
+  const k = kinds[(i * 3 + (i >> 2)) % 4];
+  const s = { ...k, x, i };
+  x += k.w + 5;
+  return s;
+});
+const roof = (s: any) => {
+  const t = DECK - s.h, r = s.x + s.w;
+  if (s.roof === 'gable') return `M${s.x - 4} ${t} L${s.x + s.w / 2} ${t - 26} L${r + 4} ${t} Z`;
+  if (s.roof === 'shed') return `M${s.x - 4} ${t} L${s.x - 4} ${t - 20} L${r + 4} ${t} Z`;
+  return `M${s.x - 4} ${t - 8} H${r + 4} V${t} H${s.x - 4} Z`;
+};
+const m = shops[missing];
+const cx = m.x + m.w / 2;
+const flip = (y: number) => 2 * WATER - y;
+const arches = [-60, 180, 420, 660, 900, 1140, 1380];
+const deck = `M-40 ${DECK} H1500 V${WATER} H-40 Z ` + arches.map((a) => `M${a} ${WATER} V${WATER - 14} A92 76 0 0 1 ${a + 184} ${WATER - 14} V${WATER} Z`).join(' ');
+const sides = [
+  { flipped: false, list: shops },
+  { flipped: true, list: shops.filter((s) => s.i !== missing) }
+];
+---
+<figure>
+  <p class="wrap above">Your store</p>
+  <svg viewBox="0 78 1440 504" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A bridge lined with shops, reflected in the water. One shop is missing from the reflection.">
+    <rect y={WATER} width="1440" height="270" fill="#24133f" />
+    {sides.map(({ flipped, list }) => (
+      <g transform={flipped ? `translate(0 ${2 * WATER}) scale(1 -1)` : undefined} opacity={flipped ? 0.5 : 1}>
+        <path d={deck} fill="#f4efe3" fill-rule="evenodd" />
+        <path d={`M-40 ${DECK} H1500 V${DECK + 8} H-40 Z`} fill="#baa9dd" />
+        {list.map((s) => (
+          <g>
+            <rect x={s.x} y={DECK - s.h} width={s.w} height={s.h} fill={s.fill} />
+            <path d={roof(s)} fill="#5a4390" />
+            {Array.from({ length: s.win }, (_, n) => {
+              const step = s.w / s.win;
+              return <rect x={s.x + step * n + step / 2 - 9} y={DECK - s.h + 14} width="18" height="24" fill="#331f5a" />;
+            })}
+            <path d={`M${s.x + 8} ${DECK - 38} H${s.x + s.w - 8} L${s.x + s.w - 2} ${DECK - 26} H${s.x + 2} Z`} fill="#5a4390" />
+            <rect x={s.x + 12} y={DECK - 26} width={s.w - 24} height="26" fill="#331f5a" />
+          </g>
+        ))}
+      </g>
+    ))}
+    <g class="ripples" fill="#24133f">
+      {Array.from({ length: 13 }, (_, i) => <rect x={-80 + (i % 3) * 20} y={WATER + 8 + i * 20} width="1600" height={2 + i * 0.35} />)}
+    </g>
+    <path class="gap" d={`M${m.x} ${flip(DECK)} V${flip(DECK - m.h)} H${m.x + m.w} V${flip(DECK)} Z`} fill="#24133f" stroke="#ffc24b" stroke-width="3" stroke-dasharray="7 6" />
+    <text x={cx} y={flip(DECK - m.h) + 34} text-anchor="middle" fill="#ffc24b" font-size="25" font-weight="650">Not found</text>
+  </svg>
+  <p class="wrap below">What an AI agent reads</p>
+</figure>
+<style>
+  figure { position: relative; background: linear-gradient(var(--dusk) 60%, var(--water) 60%); }
+  svg { display: block; width: 100%; height: clamp(290px, 35vw, 560px); font-family: var(--sans); }
+  p { font-size: 18px; font-weight: 600; }
+  .above { padding-bottom: 14px; }
+  .below { padding: 4px 0 32px; color: var(--lilac); }
+</style>

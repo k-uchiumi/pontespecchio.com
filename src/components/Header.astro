@@ -1,0 +1,21 @@
+---
+import { APP } from '../data/app.mjs';
+---
+<header>
+  <div class="wrap">
+    <a class="logo" href="/">Pontespecchio</a>
+    <nav aria-label="Main">
+      <a href={APP.guide}>How to use</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+<style>
+  header { position: absolute; inset: 0 0 auto; color: var(--stone); padding: 20px 0; }
+  .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  a { text-decoration: none; padding: 10px 0; }
+  .logo { font-family: var(--display); font-size: 23px; font-weight: 600; }
+  nav { display: flex; gap: 24px; font-size: 16px; }
+  nav a:hover { text-decoration: underline; }
+  @media (max-width: 420px) { .logo { font-size: 20px; } nav { gap: 16px; font-size: 15px; } }
+</style>

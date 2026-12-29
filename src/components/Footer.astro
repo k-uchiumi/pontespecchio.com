@@ -1,0 +1,30 @@
+---
+import { APP, EMAIL } from '../data/app.mjs';
+---
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <p class="logo">Pontespecchio</p>
+      <ul>
+        <li><a href={APP.store}>AI Catalog Match on the Shopify App Store</a></li>
+        <li><a href={APP.guide}>How to use AI Catalog Match</a></li>
+        <li><a href={APP.privacy}>Privacy policy</a></li>
+      </ul>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+      </ul>
+    </div>
+    <p class="legal">Pontespecchio is operated by mare interno LLC. Shopify is a trademark of Shopify Inc. Pontespecchio is an independent developer and isn’t affiliated with or endorsed by Shopify.</p>
+  </div>
+</footer>
+<style>
+  footer { background: var(--water); color: var(--stone); padding: 56px 0 40px; font-size: 16px; }
+  .cols { display: grid; grid-template-columns: 1fr auto auto; gap: 28px 64px; }
+  .logo { font-family: var(--display); font-size: 23px; font-weight: 600; }
+  ul { list-style: none; padding: 0; }
+  li a { display: inline-block; padding: 5px 0; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .legal { margin-top: 44px; color: #b5a6d3; font-size: 14px; max-width: 78ch; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>

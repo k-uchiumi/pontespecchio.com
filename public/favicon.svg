@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#331f5a"/>
+  <defs>
+    <!-- bridge body with three arched openings; its bottom edge sits on the water line (y=640) -->
+    <mask id="openings">
+      <rect width="1200" height="1200" fill="#fff"/>
+      <path d="M262 640 V560 A88 88 0 0 1 438 560 V640 Z" fill="#000"/>
+      <path d="M492 640 V540 A108 108 0 0 1 708 540 V640 Z" fill="#000"/>
+      <path d="M762 640 V560 A88 88 0 0 1 938 560 V640 Z" fill="#000"/>
+    </mask>
+    <g id="bridge">
+      <rect x="200" y="400" width="800" height="240" rx="18" fill="currentColor" mask="url(#openings)"/>
+      <rect x="170" y="380" width="860" height="44" rx="22" fill="currentColor"/>
+    </g>
+  </defs>
+  <g transform="translate(0 -50)">
+  <use href="#bridge" color="#f4efe3"/>
+  <!-- mirror image in the water -->
+  <g transform="translate(0 1300) scale(1 -1)" opacity="0.38">
+    <use href="#bridge" color="#baa9dd"/>
+  </g>
+  </g>
+</svg>

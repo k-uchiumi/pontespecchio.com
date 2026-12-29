@@ -1,0 +1,23 @@
+---
+import Base from './Base.astro';
+import { APP, EMAIL } from '../data/app.mjs';
+const { frontmatter } = Astro.props;
+const updated = new Date(frontmatter.updated).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base title={`${frontmatter.title} | Pontespecchio`} description={frontmatter.description} path={frontmatter.path}>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>{frontmatter.title}</h1>
+      <p class="lead">{frontmatter.lead}</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <article class="prose">
+      <slot />
+      <h2>Still stuck?</h2>
+      <p>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your store’s myshopify domain and the time of the check.</p>
+      <p><a class="btn" href={APP.store}>Open on the Shopify App Store</a></p>
+      <p style="color: var(--ink-soft); font-size: 15px;">Last updated {updated}</p>
+    </article>
+  </div>
+</Base>

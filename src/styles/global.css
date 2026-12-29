@@ -1,0 +1,53 @@
+:root {
+  --dusk: #331f5a;     /* brand purple: sky, footer */
+  --water: #24133f;    /* below the waterline */
+  --stone: #f4efe3;    /* bridge and light text on dusk */
+  --lilac: #baa9dd;
+  --mist: #e6def5;     /* flat light field */
+  --lamp: #ffc24b;     /* marks a difference. Use it for nothing else, except the main button */
+  --ink: #24163f;
+  --ink-soft: #5b4e76;
+  --rule: #d3c8e8;
+  --display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+  --sans: "Instrument Sans Variable", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 var(--sans); }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 66px); }
+h2 { font-size: clamp(29px, 3.6vw, 42px); }
+h3 { font-size: 19px; line-height: 1.35; font-weight: 650; }
+
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.band { padding: clamp(64px, 9vw, 112px) 0; }
+.mist { background: var(--mist); }
+.lead { font-size: 19px; max-width: 60ch; color: var(--ink-soft); }
+.band h2 + .lead { margin-top: 18px; }
+
+.btn { display: inline-block; padding: 14px 24px; font-weight: 650; text-decoration: none; background: var(--lamp); color: var(--ink); }
+.btn:hover { background: #ffd27a; }
+.actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.dusk { background: var(--dusk); color: var(--stone); }
+
+.page-head { background: var(--dusk); color: var(--stone); padding: 128px 0 56px; }
+.page-head .lead { color: #d8cdef; margin-top: 18px; }
+
+/* long-form pages (guides, privacy, about) */
+.prose { max-width: 740px; padding: 56px 0 96px; }
+.prose > * + * { margin-top: 18px; }
+.prose h2 { font-size: 30px; margin-top: 60px; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: 34px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li + li { margin-top: 8px; }
+.prose img { border: 1px solid var(--rule); margin-block: 26px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; margin-block: 24px; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 13px 18px 13px 0; border-bottom: 1px solid var(--rule); }
+.prose thead th { font-size: 14px; color: var(--ink-soft); }
+.prose td:first-child { width: 36%; font-weight: 600; }
+.prose code { font-size: .92em; overflow-wrap: anywhere; }

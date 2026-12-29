@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { APP, EMAIL } from '../data/app.mjs';
+---
+<Base title="About | Pontespecchio" description="Pontespecchio makes tools for merchants who sell through AI shopping agents. The name joins two Italian words: ponte, bridge, and specchio, mirror." path="/about">
+  <div class="page-head">
+    <div class="wrap">
+      <h1>A bridge and a mirror</h1>
+      <p class="lead">Pontespecchio makes tools for merchants whose products are found and bought through AI shopping agents.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <article class="prose">
+      <h2>The name</h2>
+      <p>In Italian, <em>ponte</em> is a bridge and <em>specchio</em> is a mirror. The name also nods to the Ponte Vecchio, the old bridge in Florence with shops built along it.</p>
+      <p>Selling through an agent is a little like keeping a shop on that bridge. The buyer is on the far side and can’t talk to you directly. What they learn about your product is what gets carried across. A mirror on the bridge lets you check that it’s the same product at both ends.</p>
+      <h2>What we make</h2>
+      <p><a href={APP.store}>{APP.name}</a> is our first app. It’s for Shopify stores, and it shows where the products you choose differ from how AI shopping agents see them. <a href={APP.guide}>Read how to use it.</a></p>
+      <h2>Who runs it</h2>
+      <p>Pontespecchio is operated by mare interno LLC in Tokyo, Japan. Write to us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </article>
+  </div>
+</Base>
