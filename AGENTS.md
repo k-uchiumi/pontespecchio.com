@@ -51,8 +51,8 @@ Astro の静的サイト。`main` に入ったものが Cloudflare Workers（静
 
 ## 計測
 
-- GA4をCloudflare Zaraz経由で入れている。サイト側にタグは書かない。
-- App Storeへのリンクのクリックは `install_click` として送る（`src/layouts/Base.astro`）。
+- GTM（GA4）は、サイトの手前で動く Worker（リポジトリ `edge-sgtm`）が差し込み、Stape を通して送る。サイト側にタグは書かない。Zaraz は使わない。
+- App Storeへのリンクのクリックは `install_click` として `dataLayer` に送る（`src/layouts/Base.astro`）。
   `placement` は、リンクを囲む要素の `data-placement` の値。リンクの置き場所を増やしたら、囲む要素に付ける。
 
 ## デザイン
