@@ -12,7 +12,7 @@ const updated = new Date(frontmatter.updated).toLocaleDateString('en-US', { date
     </div>
   </div>
   <div class="wrap">
-    <article class="prose">
+    <article class="prose" data-placement="guide">
       <slot />
       <h2>Still stuck? Email us</h2>
       <p>We’re at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Include your store’s myshopify domain and the time of the check.</p>

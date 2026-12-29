@@ -41,7 +41,7 @@ const schema = {
   path="/"
   schema={schema}
 >
-  <section class="hero dusk">
+  <section class="hero dusk" data-placement="hero">
     <div class="wrap">
       <h1>AI is going shopping. Does it get your products right?</h1>
       <p class="lead">{APP.name} is the Shopify app that shows you where the data AI agents read doesn’t match your store.</p>
@@ -95,7 +95,7 @@ const schema = {
       <h2>Start free. Upgrade when you want it on autopilot.</h2>
       <div class="plans">
         {APP.plans.map((p, i) => (
-          <div class={i ? 'plan paid' : 'plan'}>
+          <div class={i ? 'plan paid' : 'plan'} data-placement={`pricing_${p.name.toLowerCase()}`}>
             <h3>{p.name}</h3>
             <p class="price">{p.price}{p.per && <span> {p.per}</span>}</p>
             <ul>
@@ -121,7 +121,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="close">
+  <section class="close" data-placement="closing">
     <div class="wrap">
       <h2>Take a look in the mirror.</h2>
       <p>Your first check is free. So are the next nine this month.</p>

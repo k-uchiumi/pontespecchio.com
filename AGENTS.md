@@ -46,8 +46,14 @@ Astro の静的サイト。`main` に入ったものが Cloudflare Workers（静
 - `/privacy/ai-catalog-match`：App Store の掲載情報から参照されている
 - `/demo/ai-catalog-match.mp4`：審査用のデモ動画
 
-プライバシーポリシーの本文は、持ち主の指示があるときだけ変える。解析タグやフォームを足すときは、
-サイトの閲覧データについての記載が今のポリシーに無いので、先に持ち主に確認する。
+プライバシーポリシーの本文は、持ち主の指示があるときだけ変える。解析ツールやフォームを足すときは、
+ポリシーの「This website」と合うかを見て、先に持ち主に確認する。
+
+## 計測
+
+- GA4をCloudflare Zaraz経由で入れている。サイト側にタグは書かない。
+- App Storeへのリンクのクリックは `install_click` として送る（`src/layouts/Base.astro`）。
+  `placement` は、リンクを囲む要素の `data-placement` の値。リンクの置き場所を増やしたら、囲む要素に付ける。
 
 ## デザイン
 
