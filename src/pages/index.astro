@@ -1,15 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import Bridge from '../components/Bridge.astro';
-import { APP, SITE } from '../data/app.mjs';
+import { APP, EMAIL, SITE } from '../data/app.mjs';
 
+const steps = [
+  ['Pick your products', `Choose up to ${APP.maxProducts}. Start with the ones that have the most options.`],
+  ['Run a check', 'One click. The app looks up each product by ID in the places agents get their data.'],
+  ['See what doesn’t match', 'You get a plain-English list, product by product, with things to check.']
+];
 const findings = [
-  ['A variant isn’t found', 'You sell it, but the lookup doesn’t return it. It may not be published to a channel agents can read.'],
-  ['One product is listed as several', 'Its variants are spread over more than one listing.'],
-  ['Option names don’t match', 'You call it “Roast”. The other side doesn’t have an option with that name.'],
-  ['The number of option values differs', 'You offer five sizes. The other side has a different count.'],
-  ['Bundle status differs', 'One side treats the product as a bundle and the other doesn’t.'],
-  ['A catalog requirement needs a look', 'For example, the product has no image or its price is 0.']
+  ['Missing variants', 'You sell it. The lookup doesn’t return it.'],
+  ['Split listings', 'One product shows up as two or more.'],
+  ['Option names that don’t match', 'You say “Roast.” The other side has no option by that name.'],
+  ['Wrong number of choices', 'You offer five sizes. The other side has a different count.'],
+  ['Bundle mix-ups', 'It’s a bundle on one side and not on the other.'],
+  ['Catalog requirements', 'No image? Price set to $0? You’ll know.']
+];
+const faqs = [
+  ['Will it change anything in my store?', 'No. The app is read-only. It can’t edit your products, and it can’t see customers, orders or payments.'],
+  ['Does a mismatch mean I did something wrong?', 'Not necessarily. Shopify Catalog may organize product information automatically. We show you the difference, and you decide if it matters.'],
+  ['Where does it look?', 'Two places: your store’s own agent endpoint, which uses the Universal Commerce Protocol (UCP), and Shopify Catalog. It compares both with your product setup in Shopify. It doesn’t test individual AI apps.'],
+  ['Will I see the exact text an agent sees?', 'No. The app tells you what doesn’t match and where. It doesn’t display the other side’s titles, prices or option values.'],
+  ['What happens to my data?', 'Catalog responses are discarded after each check. We keep the differences we found so you can look back at them, and they’re deleted when you uninstall.']
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -18,151 +30,157 @@ const schema = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Shopify',
   url: APP.store,
-  description: 'Shopify app that compares the products you choose with how AI shopping agents see them, and shows where they differ.',
+  description: 'Shopify app that compares the products you choose with the data AI shopping agents read, and shows where they don’t match.',
   publisher: { '@type': 'Organization', name: 'Pontespecchio', url: SITE },
   offers: APP.plans.map((p) => ({ '@type': 'Offer', name: p.name, price: p.price.slice(1), priceCurrency: 'USD' }))
 };
 ---
 <Base
-  title="Pontespecchio | See how AI shopping agents read your Shopify products"
-  description="Pontespecchio AI Catalog Match is a Shopify app that compares the products you choose with how AI shopping agents see them, and shows where they differ."
+  title="Pontespecchio | Do AI shopping agents get your Shopify products right?"
+  description="AI agents shop from product data, not your storefront. Pontespecchio AI Catalog Match is a Shopify app that shows you where that data doesn’t match your store. Free plan available."
   path="/"
   schema={schema}
 >
   <section class="hero dusk">
     <div class="wrap">
-      <h1>Does your store look the same to an AI shopping agent?</h1>
-      <p class="lead">Agents work from product data, not from your storefront. {APP.name} is a Shopify app that compares that data with the products you set up, and shows you where they differ.</p>
-      <div class="actions">
-        <a class="btn" href={APP.store}>Get it on the Shopify App Store</a>
-        <a href={APP.guide}>How to use it</a>
-      </div>
+      <h1>AI is going shopping. Does it get your products right?</h1>
+      <p class="lead">{APP.name} is the Shopify app that shows you where the data AI agents read doesn’t match your store.</p>
+      <a class="btn big" href={APP.store}>Install free on Shopify</a>
+      <p class="fine">Free plan. Read-only. Your store stays exactly as it is.</p>
     </div>
     <Bridge />
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2>Your product setup is the starting point</h2>
-      <p class="lead">You pick the products. The app looks them up by ID in the two places agents get product data from, and compares each one with what you entered in Shopify.</p>
-      <div class="compare">
-        <div class="base">
-          <h3>Your products in Shopify</h3>
-          <p>Variants, option names, option values and bundle status, as you set them up.</p>
+      <h2>You built a storefront. Agents read the data.</h2>
+      <div class="versus">
+        <div>
+          <h3>What you see</h3>
+          <p>Your photos. Your layout. The size picker that took you all weekend.</p>
         </div>
-        <p class="with">compared with</p>
-        <div class="two">
-          <div>
-            <h3>Your store’s agent endpoint</h3>
-            <p>Where an agent reads products directly from your store, using the Universal Commerce Protocol (UCP).</p>
-          </div>
-          <div>
-            <h3>Shopify Catalog</h3>
-            <p>Where agents look for products across Shopify stores.</p>
-          </div>
+        <div>
+          <h3>What an agent gets</h3>
+          <p>Variants, option names and option values. If one is missing or mixed up, the agent can’t tell. And neither can you, until you check.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band mist">
-    <div class="wrap split">
-      <div>
-        <h2>What it can find</h2>
-        <dl>
-          {findings.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}
-        </dl>
-      </div>
+  <section class="band mist" id="how-it-works">
+    <div class="wrap">
+      <h2>Three steps. No setup.</h2>
+      <ol class="steps">
+        {steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
       <figure>
-        <img src="/images/result-example.webp" width="752" height="348" loading="lazy" alt="Result for a product called The Hidden Snowboard: it isn't published to the online store, one variant is not found at the store's agent endpoint, and two things to check are listed." />
-        <figcaption>A result from our test store.</figcaption>
+        <img src="/images/guide/check-results.webp" width="820" height="833" loading="lazy" alt="The results page of the app: a notice that the store wasn't found in Shopify Catalog, then results for two products, one with a variant not found and things to check." />
+        <figcaption>Real results from our test store.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
-      <h2>A mirror doesn’t judge</h2>
-      <div class="three">
-        <div>
-          <h3>It shows differences, not mistakes</h3>
-          <p>Shopify Catalog can organize product information by itself, so a difference doesn’t mean you did something wrong. You decide whether it matters.</p>
-        </div>
-        <div>
-          <h3>It never changes your store</h3>
-          <p>The app only has permission to read products. It can’t see customers, orders or payments.</p>
-        </div>
-        <div>
-          <h3>Only your store sees the results</h3>
-          <p>Catalog responses are discarded after each check. We keep the differences found, and delete them when you uninstall.</p>
-        </div>
-      </div>
-      <p class="note">The app tells you where something differs. It doesn’t display the catalog’s own titles, prices or descriptions.</p>
+      <h2>Here’s what it catches</h2>
+      <ul class="catches">
+        {findings.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+      </ul>
+      <p class="more"><a href={APP.guide}>See what every result means</a></p>
     </div>
   </section>
 
-  <section class="band dusk plans">
+  <section class="band dusk" id="pricing">
     <div class="wrap">
-      <h2>Start free</h2>
-      <div class="two">
-        {APP.plans.map((p) => (
-          <div>
+      <h2>Start free. Upgrade when you want it on autopilot.</h2>
+      <div class="plans">
+        {APP.plans.map((p, i) => (
+          <div class={i ? 'plan paid' : 'plan'}>
             <h3>{p.name}</h3>
-            <p class="price">{p.price} {p.per && <span>{p.per}</span>}</p>
+            <p class="price">{p.price}{p.per && <span> {p.per}</span>}</p>
             <ul>
               <li>{p.checks}</li>
               <li>Up to {APP.maxProducts} products per check</li>
-              <li>{p.weekly}</li>
+              {i > 0 && <li>{p.weekly}</li>}
             </ul>
+            <a class="btn" href={APP.store}>{i ? 'Get Basic' : 'Install free'}</a>
           </div>
         ))}
       </div>
-      <div class="actions">
-        <a class="btn" href={APP.store}>Get it on the Shopify App Store</a>
-        <a href={APP.guide}>How to use it</a>
+      <p class="fine">You install on the Free plan and upgrade in the app. Billing goes through Shopify.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap faq">
+      <h2>Good questions</h2>
+      <div>
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        <p class="more">Got another one? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <h2>Take a look in the mirror.</h2>
+      <p>Your first check is free. So are the next nine this month.</p>
+      <a class="btn dark" href={APP.store}>Install free on Shopify</a>
     </div>
   </section>
 </Base>
 <style>
-  .hero { padding-top: clamp(100px, 9vw, 128px); }
-  .hero h1 { max-width: 23ch; }
-  .hero .lead { color: #d8cdef; margin: 22px 0 30px; }
-  .hero .actions { margin-bottom: 40px; }
+  .hero { padding-top: clamp(116px, 10vw, 150px); text-align: center; }
+  .hero h1 { max-width: 13.5em; margin-inline: auto; }
+  .hero .lead { color: #e4dbf5; margin: 26px auto 32px; max-width: 46ch; }
+  .big { font-size: 20px; padding: 19px 38px; }
+  .fine { font-size: 16px; color: #d8cdef; }
+  .hero .fine { margin: 16px 0 36px; }
 
-  .compare { margin-top: 48px; display: grid; grid-template-columns: 1fr auto 1.25fr; gap: 32px; align-items: center; }
-  .compare p { color: var(--ink-soft); margin-top: 6px; }
-  .base { background: var(--dusk); color: var(--stone); padding: 34px 30px; }
-  .base p { color: #d8cdef; }
-  .compare .with { margin: 0; }
-  .compare .two { display: grid; gap: 4px; }
-  .compare .two > div { background: var(--mist); padding: 24px 28px; }
+  .band h2 { max-width: 17em; }
+  .versus { display: grid; grid-template-columns: 1fr 1fr; margin-top: 48px; }
+  .versus > div { padding: clamp(28px, 4vw, 52px); background: var(--mist); }
+  .versus > div + div { background: var(--dusk); color: var(--stone); }
+  .versus h3 { font-size: 20px; }
+  .versus p { font-size: clamp(21px, 2.3vw, 29px); line-height: 1.35; font-weight: 550; margin-top: 12px; }
 
-  .split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
-  .split dl { margin-top: 28px; }
-  .split dl > div { padding: 15px 0; border-top: 1px solid #c3b4e0; }
-  dt { font-weight: 650; }
-  dd { color: var(--ink-soft); }
-  .split figure { position: sticky; top: 32px; }
-  .split img { background: #fff; padding: 12px; }
-  figcaption { margin-top: 12px; font-size: 15px; color: var(--ink-soft); }
+  .steps { list-style: none; counter-reset: n; padding: 0; margin: 48px 0 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .steps li { counter-increment: n; }
+  .steps li::before { content: counter(n); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--dusk); color: var(--stone); font: 850 25px var(--display); margin-bottom: 18px; }
+  .steps h3, .catches h3 { font-size: 24px; font-weight: 750; letter-spacing: -0.015em; line-height: 1.2; }
+  .steps p, .catches p { font-size: 18px; color: var(--ink-soft); margin-top: 8px; }
+  figure img { margin-inline: auto; background: #fff; padding: clamp(6px, 1.5vw, 20px); border-radius: 14px; }
+  figcaption { text-align: center; margin-top: 14px; font-size: 16px; color: var(--ink-soft); }
 
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
-  .three p { color: var(--ink-soft); margin-top: 8px; }
-  .note { margin-top: 44px; max-width: 66ch; }
+  .catches { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+  .catches li { border-top: 4px solid var(--dusk); padding: 20px 0 40px; }
+  .more { font-size: 18px; }
 
-  .plans .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin: 40px 0 44px; max-width: 860px; }
-  .price { font-family: var(--display); font-size: 50px; line-height: 1.2; }
-  .price span { font: 17px var(--sans); color: #d8cdef; }
-  .plans ul { padding-left: 20px; margin-top: 12px; color: #e4dbf5; }
-  .plans li + li { margin-top: 6px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 48px 0 24px; }
+  .plan { display: flex; flex-direction: column; background: #fff; color: var(--ink); border-radius: 18px; padding: clamp(26px, 3.4vw, 40px); }
+  .paid { background: var(--mist); }
+  .plan h3 { font-size: 22px; }
+  .price { font: 850 clamp(52px, 6vw, 76px)/1.1 var(--display); letter-spacing: -0.04em; }
+  .price span { margin-left: 6px; font: 17px var(--sans); letter-spacing: 0; color: var(--ink-soft); }
+  .plan ul { padding-left: 20px; margin: 16px 0 28px; font-size: 18px; }
+  .plan li + li { margin-top: 8px; }
+  .plan .btn { margin-top: auto; text-align: center; }
+
+  .faq { display: grid; grid-template-columns: 1fr 1.7fr; gap: 32px 64px; align-items: start; }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; padding: 20px 0; font-size: 21px; font-weight: 700; line-height: 1.3; }
+  details p { padding: 0 0 24px; font-size: 18px; color: var(--ink-soft); max-width: 62ch; }
+  .faq .more { margin-top: 28px; }
+
+  .close { background: var(--lamp); padding: clamp(72px, 10vw, 128px) 0; text-align: center; }
+  .close h2 { font-size: clamp(44px, 7.6vw, 104px); }
+  .close p { font-size: 21px; margin: 22px 0 30px; }
+  .dark, .dark:hover { background: var(--dusk); color: #fff; }
 
   @media (max-width: 860px) {
-    .compare, .split, .three { grid-template-columns: 1fr; }
-    .compare { gap: 14px; }
-    .split { gap: 40px; }
-    .split figure { position: static; }
-    .three { gap: 28px; }
+    .steps, .catches, .versus, .faq { grid-template-columns: 1fr; }
+    .steps { gap: 32px; }
+    .catches li { padding-bottom: 28px; }
   }
-  @media (max-width: 560px) { .plans .two { grid-template-columns: 1fr; gap: 36px; } }
+  @media (max-width: 620px) { .plans { grid-template-columns: 1fr; } }
 </style>

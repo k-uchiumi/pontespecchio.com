@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 title: How to use AI Catalog Match
 description: Install Pontespecchio AI Catalog Match, choose products, run a check and read the results. Includes what each result means and what to check in Shopify.
-lead: Choose products, run a check, and see where they differ from what AI shopping agents read.
+lead: Pick your products, run a check, and see what matches and what doesn’t. Here’s everything you need.
 path: /guides/ai-catalog-match
 updated: 2026-12-29
 ---

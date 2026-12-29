@@ -5,8 +5,11 @@ import { APP } from '../data/app.mjs';
   <div class="wrap">
     <a class="logo" href="/">Pontespecchio</a>
     <nav aria-label="Main">
-      <a href={APP.guide}>How to use</a>
-      <a href="/about">About</a>
+      <a class="wide" href="/#how-it-works">How it works</a>
+      <a class="wide" href="/#pricing">Pricing</a>
+      <a href={APP.guide}>Guide</a>
+      <a class="wide" href="/about">About</a>
+      <a class="btn install" href={APP.store}>Install free</a>
     </nav>
   </div>
 </header>
@@ -14,8 +17,10 @@ import { APP } from '../data/app.mjs';
   header { position: absolute; inset: 0 0 auto; color: var(--stone); padding: 20px 0; }
   .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
   a { text-decoration: none; padding: 10px 0; }
-  .logo { font-family: var(--display); font-size: 23px; font-weight: 600; }
-  nav { display: flex; gap: 24px; font-size: 16px; }
-  nav a:hover { text-decoration: underline; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 850; letter-spacing: -0.03em; }
+  nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 600; }
+  .install { padding: 10px 20px; font-size: 16px; color: var(--ink); }
+  @media (max-width: 760px) { .wide { display: none; } }
+  nav a:not(.btn):hover { text-decoration: underline; }
   @media (max-width: 420px) { .logo { font-size: 20px; } nav { gap: 16px; font-size: 15px; } }
 </style>

@@ -14,9 +14,9 @@ const updated = new Date(frontmatter.updated).toLocaleDateString('en-US', { date
   <div class="wrap">
     <article class="prose">
       <slot />
-      <h2>Still stuck?</h2>
-      <p>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> with your store’s myshopify domain and the time of the check.</p>
-      <p><a class="btn" href={APP.store}>Open on the Shopify App Store</a></p>
+      <h2>Still stuck? Email us</h2>
+      <p>We’re at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Include your store’s myshopify domain and the time of the check.</p>
+      <p><a class="btn" href={APP.store}>Install free</a></p>
       <p style="color: var(--ink-soft); font-size: 15px;">Last updated {updated}</p>
     </article>
   </div>
