@@ -4,7 +4,7 @@ title: How to use AI Catalog Match
 description: Install Pontespecchio AI Catalog Match, choose products, run a check and see which ones AI agents can find in Shopify Catalog. Includes what each result means and what to check in Shopify.
 lead: Pick your products, run a check, and see which ones AI agents can find and what may keep the others out. Here’s everything you need.
 path: /guides/ai-catalog-match
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 ## Run your first check
@@ -43,7 +43,7 @@ A difference isn't necessarily a mistake. Shopify Catalog may organize product i
 | --- | --- |
 | Not in Shopify Catalog | The product or variant is available in your store but wasn't returned. Check that the product is published to your online store or a Hydrogen or headless channel. |
 | Listed as more than one product | The product's variants are spread over several listings. Check whether a feature or app combines several products into one listing. |
-| Shopify Catalog requirement to check | The product has no image, has a price of 0, isn't published to your online store, is hidden from search engines, or has no product category. |
+| Shopify Catalog requirement to check | The product has no image, has a price of 0, isn't published to your online store, or is hidden from search engines. |
 | The description is empty | Write a description, or add other fields such as tags or metafields to the description with the + button in channel mapping. Your product data in the store doesn't change. |
 | A barcode is shared with another variant | Each barcode is normally a unique number. A shared barcode may be keeping the product out of Shopify Catalog. |
 | Not active (draft, archived or unlisted), so it wasn't looked up | Make the product active if you want to check it. |
@@ -52,6 +52,7 @@ A difference isn't necessarily a mistake. Shopify Catalog may organize product i
 
 | Result | What it means and what to check |
 | --- | --- |
+| No product category | Choosing a product category in the product editor helps AI agents understand what the product is. |
 | Option names are shown differently | Shopify Catalog may tidy option names automatically. Check that your option names are consistent. |
 | Empty fields that AI agents use | Vendor, product type, tags or barcode is empty. AI agents use these fields to tell products apart. |
 | Can only be bought with a subscription | The product is set to be sold only with a subscription or other purchase option. An AI agent asked for a one-time purchase may not be able to buy it. |
