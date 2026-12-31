@@ -1,10 +1,10 @@
 ---
 layout: ../../layouts/Guide.astro
 title: How to use AI Catalog Match
-description: Install Pontespecchio AI Catalog Match, choose products, run a check and read the results. Includes what each result means and what to check in Shopify.
-lead: Pick your products, run a check, and see what matches and what doesn’t. Here’s everything you need.
+description: Install Pontespecchio AI Catalog Match, choose products, run a check and see which ones AI agents can find in Shopify Catalog. Includes what each result means and what to check in Shopify.
+lead: Pick your products, run a check, and see which ones AI agents can find and what may keep the others out. Here’s everything you need.
 path: /guides/ai-catalog-match
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## Run your first check
@@ -17,38 +17,54 @@ updated: 2026-12-29
 
 To see an earlier result, find it under **Recent checks** and click **Open**.
 
-If you aren't sure where to start, choose products with several options, products made or edited by another app, and bundles.
+If you aren't sure where to start, choose your best sellers and products with several options.
 
 ## Read the results
 
 ![A results page with a notice about the store and notes for two products](/images/guide/check-results.webp)
 
-**About your store** appears when something affects the whole store. **Products** lists each product that has something to look at. A product with nothing to report isn't listed.
+The page opens with how many of your products AI agents can see, for example "5 of 6 products are visible to AI agents in Shopify Catalog". Products that aren't there are listed by name under **Not in Shopify Catalog**.
 
-Under each product, the results are grouped by where the app looked:
+Only products with something to sell are counted. AI agents see only what can be bought, so sold-out products and variants aren't checked.
 
-- **Your store's agent endpoint** is where an agent reads products directly from your store, using the Universal Commerce Protocol (UCP).
-- **Shopify Catalog** is where agents look for products across Shopify stores.
+**About your store** appears when something affects the whole store. **Products** lists each product that has something to look at, with **Warnings** first, then **For reference**. A product with nothing to report isn't listed. If there's nothing at all, you'll see "Nothing to review in the products we checked."
 
-The app compares both with your product setup in Shopify. It tells you where something differs, but it doesn't display the other side's titles, prices or option values.
+The app looks up your products in Shopify Catalog and compares what it finds with your product setup in Shopify. It tells you where something differs, but it doesn't display the catalog's titles, prices or option values.
 
-If everything matches, you'll see "Nothing to review: everything we looked up matches your store."
+When a product isn't in Shopify Catalog and nothing in your product details explains why, the app says so and shows the product ID. Contact Shopify Support and include the product name and that ID.
 
 ## What each result means
 
-A difference isn't necessarily a mistake. Shopify Catalog may organize product information automatically, so use this table to decide what's worth a look.
+A difference isn't necessarily a mistake. Shopify Catalog may organize product information automatically, so use these tables to decide what's worth a look.
+
+### Warnings
 
 | Result | What it means and what to check |
 | --- | --- |
-| Not found | The variant is available in your store but wasn't returned. Check that the product is published to your online store or a Hydrogen or headless channel. |
-| Not shown | The variant wasn't returned, and it's out of stock in your store. That may be the reason. |
+| Not in Shopify Catalog | The product or variant is available in your store but wasn't returned. Check that the product is published to your online store or a Hydrogen or headless channel. |
 | Listed as more than one product | The product's variants are spread over several listings. Check whether a feature or app combines several products into one listing. |
-| Option names don't match your store | An option you set up wasn't there under the same name, or the number of options differs. Check for apps that create products or add options, and keep option names consistent. |
-| Number of option values doesn't match your store | The option is there, but with a different number of values. Only values used by a variant are counted. |
-| Bundle status doesn't match your store | One side treats the product as a bundle and the other doesn't. Check whether you build bundles with an app or a theme customization. |
-| Shopify Catalog requirement to check | The product has no image, has a price of 0, isn't published to your online store, or is hidden from search engines. |
-| Not active, so it wasn't looked up | The product is a draft, archived or unlisted. Make it active if you want to check it. |
+| Shopify Catalog requirement to check | The product has no image, has a price of 0, isn't published to your online store, is hidden from search engines, or has no product category. |
+| The description is empty | Write a description, or add other fields such as tags or metafields to the description with the + button in channel mapping. Your product data in the store doesn't change. |
+| A barcode is shared with another variant | Each barcode is normally a unique number. A shared barcode may be keeping the product out of Shopify Catalog. |
+| Not active (draft, archived or unlisted), so it wasn't looked up | Make the product active if you want to check it. |
+
+### For reference
+
+| Result | What it means and what to check |
+| --- | --- |
+| Option names are shown differently | Shopify Catalog may tidy option names automatically. Check that your option names are consistent. |
+| Empty fields that AI agents use | Vendor, product type, tags or barcode is empty. AI agents use these fields to tell products apart. |
+| Can only be bought with a subscription | The product is set to be sold only with a subscription or other purchase option. An AI agent asked for a one-time purchase may not be able to buy it. |
+| Can't be bought inside an AI agent's chat | Buyers are handed off to your store's checkout page to finish. Shopify doesn't publish the conditions, so the app can't tell why. |
+| Bundle: not checked | The product is a bundle. Shopify Catalog doesn't pass bundle details, such as what's included, to AI agents yet, so the app doesn't check bundles. |
+
+### Couldn't be checked
+
+| Result | What it means and what to check |
+| --- | --- |
 | Couldn't be checked this time | The lookup didn't finish. Run the check again later. |
+
+Results include links to the place in your Shopify admin where you can make the change, such as channel mapping or the Agentic page.
 
 ### Your store wasn't found in Shopify Catalog
 
@@ -56,9 +72,9 @@ None of the products in the check appeared in Shopify Catalog. Stores aren't inc
 
 In your Shopify admin, go to **Sales channels > Agentic > Sources > Shopify Catalog** to see whether your store is eligible.
 
-### Your store's agent endpoint isn't available
+### AI agents send buyers to your checkout to finish a purchase
 
-The app couldn't read your store's endpoint, so it compared your products with Shopify Catalog only. The storefront may be password protected, or the endpoint may not be turned on for your store.
+None of the products the app found can be bought inside an AI agent's chat. Buyers who want them are handed off to your store's checkout page. Shopify doesn't publish the conditions, so the app can't tell why. The Agentic page in your Shopify admin shows your store's settings for AI agents.
 
 ## After you make a change
 
@@ -76,7 +92,7 @@ The weekly check is part of the Basic plan.
 
 Monitored products are the same list you chose on the home page. Changing one changes the other.
 
-You get an email only when the weekly check finds a difference that wasn't in the previous one. The first weekly check has nothing to compare with, so it reports every difference it finds.
+You get an email only when the weekly check finds a new difference with Shopify Catalog that wasn't in the previous one. Warnings and notes about your product details, such as an empty description, don't send an email. The first weekly check has nothing to compare with, so it reports every difference it finds.
 
 To stop, clear the checkbox and save. Moving back to the Free plan also turns it off.
 

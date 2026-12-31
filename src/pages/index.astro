@@ -6,21 +6,22 @@ import { APP, EMAIL, SITE } from '../data/app.mjs';
 const steps = [
   ['Pick your products', `Choose up to ${APP.maxProducts}. Start with the ones that have the most options.`],
   ['Run a check', 'One click. The app looks up each product by ID in the places agents get their data.'],
-  ['See what doesn’t match', 'You get a plain-English list, product by product, with things to check.']
+  ['See what AI can find', 'You get a count of the products agents can see, and a plain-English list of what may keep the others out.']
 ];
 const findings = [
-  ['Missing variants', 'You sell it. The lookup doesn’t return it.'],
+  ['Missing products', 'You sell it. The catalog doesn’t return it. You’ll see which ones.'],
   ['Split listings', 'One product shows up as two or more.'],
-  ['Option names that don’t match', 'You say “Roast.” The other side has no option by that name.'],
-  ['Wrong number of choices', 'You offer five sizes. The other side has a different count.'],
-  ['Bundle mix-ups', 'It’s a bundle on one side and not on the other.'],
-  ['Catalog requirements', 'No image? Price set to $0? You’ll know.']
+  ['Catalog requirements', 'No image? Price set to $0? No category? You’ll know.'],
+  ['Empty descriptions', 'Nothing for an agent to read about the product.'],
+  ['Shared barcodes', 'Two products, one barcode. That may keep one of them out.'],
+  ['How it can be bought', 'Subscription only, or a hand-off to your checkout. Worth knowing.']
 ];
 const faqs = [
   ['Will it change anything in my store?', 'No. The app is read-only. It can’t edit your products, and it can’t see customers, orders or payments.'],
   ['Does a mismatch mean I did something wrong?', 'Not necessarily. Shopify Catalog may organize product information automatically. We show you the difference, and you decide if it matters.'],
-  ['Where does it look?', 'Two places: your store’s own agent endpoint, which uses the Universal Commerce Protocol (UCP), and Shopify Catalog. It compares both with your product setup in Shopify. It doesn’t test individual AI apps.'],
-  ['Will I see the exact text an agent sees?', 'No. The app tells you what doesn’t match and where. It doesn’t display the other side’s titles, prices or option values.'],
+  ['Where does it look?', 'Shopify Catalog, where AI agents look for products across Shopify stores. It compares what it finds with your product setup in Shopify. It doesn’t test individual AI apps.'],
+  ['Does it check bundles?', 'Not yet. Shopify Catalog doesn’t pass bundle details, such as what’s included, to AI agents yet, so the app doesn’t check bundles.'],
+  ['Will I see the exact text an agent sees?', 'No. The app tells you what’s missing or different and where. It doesn’t display the catalog’s titles, prices or option values.'],
   ['What happens to my data?', 'Catalog responses are discarded after each check. We keep the differences we found so you can look back at them, and they’re deleted when you uninstall.']
 ];
 const schema = {
@@ -61,7 +62,7 @@ const schema = {
         </div>
         <div>
           <h3>What an agent gets</h3>
-          <p>Variants, option names and option values. If one is missing or mixed up, the agent can’t tell. And neither can you, until you check.</p>
+          <p>Products, variants, descriptions and options from the catalog. If a product is missing, the agent can’t offer it. And you won’t know, until you check.</p>
         </div>
       </div>
     </div>
