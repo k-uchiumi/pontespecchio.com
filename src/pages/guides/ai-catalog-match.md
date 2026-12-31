@@ -21,7 +21,7 @@ If you aren't sure where to start, choose your best sellers and products with se
 
 ## Read the results
 
-![A results page with a notice about the store and notes for two products](/images/guide/check-results.webp)
+![A results page: how many products AI agents can see, a notice about the store, then warnings and notes for two products](/images/guide/check-results.webp)
 
 The page opens with how many of your products AI agents can see, for example "5 of 6 products are visible to AI agents in Shopify Catalog". Products that aren't there are listed by name under **Not in Shopify Catalog**.
 
