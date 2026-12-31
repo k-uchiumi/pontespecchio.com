@@ -4,7 +4,7 @@ import Bridge from '../components/Bridge.astro';
 import { APP, EMAIL, SITE } from '../data/app.mjs';
 
 const steps = [
-  ['Pick your products', `Choose up to ${APP.maxProducts}. Start with the ones that have the most options.`],
+  ['Pick your products', `Choose up to ${APP.maxProducts}. Start with your best sellers.`],
   ['Run a check', 'One click. The app looks up each product by ID in the places agents get their data.'],
   ['See what AI can find', 'You get a count of the products agents can see, and a plain-English list of what may keep the others out.']
 ];
@@ -101,6 +101,7 @@ const schema = {
             <p class="price">{p.price}{p.per && <span> {p.per}</span>}</p>
             <ul>
               <li>{p.checks}</li>
+              {p.pitch && <li>{p.pitch}</li>}
               <li>Up to {APP.maxProducts} products per check</li>
               {i > 0 && <li>{p.weekly}</li>}
             </ul>

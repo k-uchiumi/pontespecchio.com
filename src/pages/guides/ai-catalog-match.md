@@ -106,7 +106,7 @@ To stop, clear the checkbox and save. Moving back to the Free plan also turns it
 
 Monthly and daily counts reset on UTC time.
 
-One check covers up to 250 variants in total. If your selection has more than that, the check ends with "Couldn't be completed". Choose fewer products and run it again.
+One check covers up to 250 variants. Only the variants a check looks up count: those you can sell, in active products. If your selection has more, the app tells you how many when you click **Run check**, and the check doesn't start or count toward your limit. Choose fewer products and run it again.
 
 ## Uninstall
 

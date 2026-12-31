@@ -11,6 +11,6 @@ export const APP = {
   maxVariants: 250,
   plans: [
     { name: 'Free', price: '$0', per: '', checks: '10 manual checks per month', weekly: 'No weekly check' },
-    { name: 'Basic', price: '$9.99', per: 'per month', checks: '10 manual checks per day', weekly: 'Automatic weekly check on up to 20 products, with an email when something new differs' }
+    { name: 'Basic', price: '$9.99', per: 'per month', checks: '10 manual checks per day', weekly: 'Automatic weekly check on up to 20 products, with an email when something new differs', pitch: 'Fix something, then check again the same day' }
   ]
 };
